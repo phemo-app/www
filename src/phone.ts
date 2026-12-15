@@ -1,5 +1,6 @@
 /** A sample-data rendering of DayView and the Info, Calendar, Ask and To-dos sheets.
  * Keep navigation and labels aligned with apple/iOS/Views and Memory/AskPhemoView. */
+import { appleIntelligenceIcon } from "./apple-intelligence";
 import { VERSION } from "./live";
 
 type Lang = "zh" | "en";
@@ -76,7 +77,7 @@ export function phone(lang: Lang, day: PhoneDay, old: readonly [string, string])
 
   const todayView = `<section class="pv" data-pview="today" aria-label="${c.today}">
 <header class="pui-nav">${round("settings", c.settings, ICON.info, " tap")}<p><b>${c.today}</b><small data-phone-sub>${day.sub}</small></p>${round("calendar", c.allDays, ICON.calendar, " tap")}</header>
-<div class="pui-list" data-phone-list><div class="pui-flow"><p class="pui-label">${c.summary}</p><div class="pui-card pui-summary" data-phone-summary>${esc(day.summary)}</div><p class="pui-label">${c.transcript}</p><div class="pui-card">
+<div class="pui-list" data-phone-list><div class="pui-flow"><p class="pui-label pui-label-ai">${appleIntelligenceIcon("ai-grad-phone-summary", 13)}<span>${c.summary}</span></p><div class="pui-card pui-summary" data-phone-summary>${esc(day.summary)}</div><p class="pui-label">${c.transcript}</p><div class="pui-card">
 ${para("old", old[0], old[1], null)}
 <p class="pui-mark">${FLAG}<time data-phone-before-time>${day.beforeTime}</time></p>
 ${para("before", day.beforeTime, day.before, ["data-phone-before-time", "data-phone-before"])}
@@ -88,7 +89,7 @@ ${para("now", day.at, day.text, ["data-phone-time", "data-phone-final"], " pui-n
 <button type="button" class="pui-play-x" data-play-close aria-label="${c.stopPlay}">${ICON.close}</button>
 <i class="pui-prog"><i data-play-bar></i></i>
 </div>
-<nav class="pui-tabs" aria-label="Phemo"><button type="button" class="pui-search" data-go="search" aria-label="${c.search}">${ICON.search}<i>${c.search}</i></button>${round("todos", c.todos, ICON.todo, " tap")}</nav>
+<nav class="pui-tabs" aria-label="Phemo"><button type="button" class="pui-search pui-search-ai" data-go="search" aria-label="${c.search}">${appleIntelligenceIcon("ai-grad-phone-bar", 16)}<i>${c.search}</i></button>${round("todos", c.todos, ICON.todo, " tap")}</nav>
 </section>`;
 
   const cells = Array.from({ length: 30 }, (_, i) => {
@@ -118,7 +119,7 @@ ${top(c.todos)}
   const at = old[1].toLowerCase().indexOf(c.query.toLowerCase());
   const hit = at < 0 ? esc(old[1]) : `${esc(old[1].slice(0, at))}<b>${esc(old[1].slice(at, at + c.query.length))}</b>${esc(old[1].slice(at + c.query.length))}`;
   const searchView = `<section class="pv pui-sheet" role="dialog" data-pview="search" aria-label="${c.search}" hidden>
-<div class="pui-handle" aria-hidden="true"></div><header class="pui-nav pui-intelligence-nav">${round("intelligence-settings", c.aiSettings, ICON.gear)}<p><b>${c.intelligence}</b></p><button type="button" class="pui-done" data-go="today">${c.close}</button></header>
+<div class="pui-handle" aria-hidden="true"></div><header class="pui-nav pui-intelligence-nav">${round("intelligence-settings", c.aiSettings, ICON.gear)}<p><b class="pui-ai-title">${appleIntelligenceIcon("ai-grad-phone-sheet", 14)}<span>${c.intelligence}</span></b></p><button type="button" class="pui-done" data-go="today">${c.close}</button></header>
 <div class="pv-body">
 <form class="pui-card pui-ask-form" data-demo-ask><input data-search-q value="${c.query}" placeholder="${c.search}" aria-label="${c.search}"><div class="pui-image-input" data-image-preview hidden><img data-attached-image alt=""><button type="button" data-remove-image aria-label="${c.removeImage}">${ICON.close}</button></div><div class="pui-composer-tools"><select data-look-back aria-label="${c.lookBack}"><option value="0">${c.allRecordings}</option><option value="1">${c.today}</option><option value="7">${c.last7}</option><option value="30">${c.last30}</option></select><button type="button" class="pui-attach" data-add-image aria-label="${c.attach}">${ICON.plus}</button><input type="file" accept="image/*" data-image-file hidden><button type="submit" class="pui-send" aria-label="${c.send}">${ICON.send}</button></div></form>
 <p class="pg-foot" data-image-hint hidden>${c.imageHint}</p><button type="button" class="pui-example" data-example>${c.example}</button>
@@ -136,7 +137,7 @@ ${top(c.todos)}
 
   const intelligenceSettingsView = `<section class="pv pui-sheet" role="dialog" data-pview="intelligence-settings" aria-label="${c.aiSettings}" hidden>
 ${top(c.aiSettings).replace('data-go="today"', 'data-go="search"')}
-<div class="pv-body"><div class="pui-card pui-agent-info"><p>${c.intelligence}</p><p>${c.onDevice}</p></div></div></section>`;
+<div class="pv-body"><div class="pui-card pui-agent-info"><p class="pui-ai-title">${appleIntelligenceIcon("ai-grad-phone-settings", 15)}<b>${c.intelligence}</b></p><p>${c.onDevice}</p></div></div></section>`;
 
   const line = (k: string, v: string) => `<p class="pe-row"><span>${k}</span><em>${v}</em></p>`;
   const link = (href: string, label: string, dialog = true, value = "") => `<a class="pe-row" href="${href}"${dialog ? " data-dialog" : ""}><span>${label}</span>${value ? `<em>${value}</em>` : ""}${ICON.next}</a>`;

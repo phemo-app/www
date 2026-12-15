@@ -12,6 +12,7 @@
  * Rendered in its final state (works without JavaScript); site-client/main.mjs replays it on demand.
  */
 import { secondaryAgent } from "./agents";
+import { appleIntelligenceIcon } from "./apple-intelligence";
 import { liveWatch } from "./live";
 import { ICON, phone, phoneData } from "./phone";
 import { USE_CASES } from "./usecases";
@@ -145,7 +146,7 @@ export function scene(lang: Lang) {
 
 <div class="st st-agent">
 <div class="panel intelligence-panel" data-anchor="agent">
-<h2>Apple Intelligence</h2>
+<h2 class="ai-heading">${appleIntelligenceIcon("ai-grad-hero", 22)}<span class="ai-grad-text">Apple Intelligence</span><span class="ai-chip">${zh ? "设备端原生" : "On-device"}</span></h2>
 <nav class="demo-steps" aria-label="${zh ? "体验 Phemo" : "Explore Phemo"}">${c.demos.map(([view, title, body], i) => `<button type="button" data-demo-view="${view}" aria-pressed="${i === 0}"><span>0${i + 1}</span><div><b>${title}</b><p>${body}</p></div></button>`).join("")}</nav>
 <p class="demo-note">${zh ? "交互演示 · 示例内容" : "Interactive demo · sample content"}</p>
 </div>

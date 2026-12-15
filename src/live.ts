@@ -72,14 +72,15 @@ ${pic(bezel, "", "bez", lazy)}${extra}
 }
 
 /** Current App Store release version, matching MARKETING_VERSION. */
-export const VERSION = "1.0.0";
+export const VERSION = "1.0.6";
 
 /** Release notes, newest first: what changed for the person using it. */
 interface Release { tag: string; date: string; items: string[] }
 const RELEASES: Record<Lang, { lead: string; releases: Release[] }> = {
   zh: {
-    lead: `Phemo ${VERSION} 现已上架 App Store（中国内地以外商店）。`,
+    lead: `Phemo ${VERSION} 现已在全球 App Store 上线，全面原生适配 Apple 智能。`,
     releases: [
+      { tag: "1.0.6 正式版", date: "2026 年 12 月 15 日", items: ["全球统一原生适配 Apple Intelligence：所有地区均直接由设备端 Apple 模型生成每日摘要、问答与待办，零第三方 AI 中转", "全新对话式问答界面与底部输入框，参考转写默认折叠，支持多轮追问与原文一键回听", "支持全球 App Store 发行（含中国内地，京ICP备2026086388号-1A）"] },
       { tag: "1.0.0 正式版", date: "2026 年 12 月 6 日", items: ["正式上架 App Store：Apple Watch 录音、iPhone 本地转写、Apple 智能摘要与带出处问答、确认后写入提醒事项与日历", "你的话只在你自己的 iCloud：无 Phemo 服务器、无账号、不收集数据", "每日 Markdown 自动同步到 iCloud 云盘，供你和个人 AI 助手按需读取"] },
       { tag: "内测版", date: "2026 年 11 月 29 日", items: ["不再需要任何 Phemo 服务器，也不需要注册账号：手表把录音直接存进你的 iCloud", "“今天”打开就在最新一段，更早的内容往上翻；转写进行时滚动依然流畅", "Agent 页分“这台 iPhone”和“我的 Mac”：在手机上点“复制”，这件事和你说过的话一起带上，也可以发成文件", "日历、待办页、搜索；点任何一段文字，从那一句开始回听", "每天的内容自动写进 iCloud 云盘，agent 随时读到最新"] },
       { tag: "产品更新", date: "2026 年 11 月 28 日", items: ["内置总结、要点和待办仅使用支持的 iPhone 上的 Apple 智能，不再提供 AI 服务配置", "未启用 Apple 智能时，以及在中国区版本中，让你的 agent 读取 Markdown，由它总结并完成工作"] },
@@ -88,8 +89,9 @@ const RELEASES: Record<Lang, { lead: string; releases: Release[] }> = {
     ],
   },
   en: {
-    lead: `Phemo ${VERSION} is now available on the App Store outside China mainland.`,
+    lead: `Phemo ${VERSION} is now available globally on the App Store, built natively for Apple Intelligence.`,
     releases: [
+      { tag: "1.0.6 Release", date: "15 December 2026", items: ["Unified globally on native Apple Intelligence: daily summaries, cited Q&A, and commitments run directly on Apple's on-device models across all territories with no third-party AI relay", "Conversational Intelligence Q&A with bottom composer, collapsed reference transcripts, multi-turn follow-ups, and one-tap jump back to playback", "Global App Store availability including China mainland"] },
       { tag: "1.0.0 Release", date: "6 December 2026", items: ["Now available on the App Store: Apple Watch recording, on-device iPhone transcription, Apple Intelligence summaries and cited answers, confirmed Reminders and Calendar exports", "Your words stay in your own iCloud: no Phemo server, no account, no data collected", "Readable daily Markdown syncs automatically to iCloud Drive for you and your personal AI agents"] },
       { tag: "Beta", date: "29 November 2026", items: ["No Phemo server at all, and no account: the watch saves audio straight to your iCloud", "Today opens at the newest text, with earlier text above it, and scrolls smoothly while it transcribes", "The Agent page has This iPhone and My Mac: on the phone, Copy takes the task together with what you said, or sends it as a file", "Calendar, a To-dos page and search; tap any paragraph to hear it from that sentence", "Each day is written to iCloud Drive automatically, so your agent always reads the latest"] },
       { tag: "Product update", date: "28 November 2026", items: ["Built-in summaries, highlights and to-dos now use only Apple Intelligence on supported iPhones; AI service configuration has been removed", "Without Apple Intelligence, and in the China storefront, have your agent read the Markdown, summarise it and do the work"] },

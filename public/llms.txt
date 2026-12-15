@@ -9,7 +9,7 @@ Phemo is a privacy-first voice memory app for Apple Watch and iPhone ($9.90 one-
 - **App Store**: https://apps.apple.com/app/id6839846234
 - **Website**: https://phemo.app (English: https://phemo.app/en/, Traditional Chinese: https://phemo.app/zh-Hant/)
 - **Pricing**: $9.90 USD one-time purchase (includes iPhone and Apple Watch apps; no Phemo subscription)
-- **Availability**: Worldwide App Store outside China mainland (174 territories, including Hong Kong, Macao, and Taiwan)
+- **Availability**: Worldwide App Store (including China mainland with MIIT ICP filing `京ICP备2026086388号-1A`, Hong Kong, Macao, and Taiwan)
 - **Requirements**: iPhone with iOS 27+, Apple Watch with watchOS 26+ for recording, iCloud signed in with iCloud Drive enabled, and a supported iPhone with Apple Intelligence enabled for on-device summaries and Q&A
 - **Privacy**: Zero Phemo servers, no account required, App Store "Data Not Collected" label. All audio, transcripts, marks, summaries, and commitments stay in the user's private iCloud and local devices.
 - **Support**: support@phemo.app

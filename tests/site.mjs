@@ -25,7 +25,9 @@ test('three static languages have correct canonical URLs and current product cla
   assert.ok(html.includes(`<link rel="canonical" href="https://phemo.app${url}">`));
   assert.ok(html.includes('id="intelligence"')&&html.includes('id="pricing"'));
   assert.ok(html.includes('$9.90'));
-  assert.doesNotMatch(html,/Phemo is currently free|Phemo 目前免费提供|中国区版本不提供/);
+  assert.ok(html.includes('ai-grad-hero')&&html.includes('ai-grad-pricing')&&html.includes('ai-grad-phone-bar'));
+  assert.ok(html.includes('京ICP备2026086388号-1A'));
+  assert.doesNotMatch(html,/Phemo is currently free|Phemo 目前免费提供|中国区版本不提供|中国内地以外|outside China mainland/);
  }
 });
 

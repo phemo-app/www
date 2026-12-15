@@ -114,6 +114,9 @@ try {
     assert.ok(agent.y+agent.height-intelligence.y<=phone.height+1,'intelligence and agent fit phone height');
    }
    if(width===1440) assert.ok(await page.locator('#agent').evaluate(el=>el.getBoundingClientRect().bottom+scrollY<=900),'desktop overview fits one screen');
+   assert.equal(await page.locator('.intelligence-panel .ai-glyph').count(),1);
+   assert.equal(await page.locator('#pricing .ai-dark-badge .ai-glyph').count(),1);
+   assert.equal(await page.locator('[data-pview="today"] .pui-search-ai .ai-glyph').count(),1);
    assert.equal(await page.locator('#pricing .req').count(),1);
    assert.equal(await page.locator('.more .req').count(),0);
    assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth),false,`${locale}/${width}: overflow`);
