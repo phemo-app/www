@@ -32,9 +32,9 @@ function nav(lang: Lang, mark: string) {
 function footer(lang: Lang) {
   const zh = lang === "zh";
   return `<footer><div class="wrap">
-<p class="version"><span>© 2026 Phemo</span><span>Phemo ${VERSION} · App Store</span><a href="#whats-new" data-dialog>${zh ? "更新说明" : "What's new"}</a></p>
+<p class="version"><span>© 2026 Phemo</span><span>Phemo ${VERSION} · App Store</span><a href="#whats-new" data-dialog>${zh ? "更新说明" : "What's new"}</a><a href="https://beian.miit.gov.cn/" target="_blank" rel="noopener">京ICP备2026086388号-1A</a></p>
 <nav><a href="#privacy-policy" data-dialog>${zh ? "隐私政策" : "Privacy policy"}</a><a href="#terms" data-dialog>${zh ? "使用条款" : "Terms of use"}</a><a href="mailto:support@phemo.app">support@phemo.app</a></nav>
-<p class="legal">${zh ? "Apple、Apple Watch、iPhone、iCloud 和 Mac 是 Apple Inc. 在美国和其他国家/地区注册的商标。App Store 是 Apple Inc. 的服务商标。" : "Apple, Apple Watch, iPhone, iCloud and Mac are trademarks of Apple Inc., registered in the U.S. and other countries. App Store is a service mark of Apple Inc."}</p>
+<p class="legal">${zh ? "Apple、Apple Intelligence、Apple Watch、iPhone、iCloud 和 Mac 是 Apple Inc. 在美国和其他国家/地区注册的商标。App Store 是 Apple Inc. 的服务商标。" : "Apple, Apple Intelligence, Apple Watch, iPhone, iCloud and Mac are trademarks of Apple Inc., registered in the U.S. and other countries. App Store is a service mark of Apple Inc."}</p>
 </div></footer>`;
 }
 
@@ -83,8 +83,9 @@ export function renderSite(origin: string, publicDir: string): Map<string, strin
     .replace('<html lang="zh-Hans"', '<html lang="zh-Hant"')
     .replace('<a class="brand" href="/"', '<a class="brand" href="/zh-Hant/"')
     .replace(`<link rel="canonical" href="${esc(origin)}/">`, `<link rel="canonical" href="${esc(origin)}/zh-Hant/">`)
-    .replace(`<meta property="og:url" content="${esc(origin)}/">`, `<meta property="og:url" content="${esc(origin)}/zh-Hant/">`)
-    .replace('content="zh_CN"', 'content="zh_TW"');
+    .replace('<meta property="og:url" content="' + esc(origin) + '/">', `<meta property="og:url" content="${esc(origin)}/zh-Hant/">`)
+    .replace('content="zh_CN"', 'content="zh_TW"')
+    .replaceAll("京ICP備2026086388號-1A", "京ICP备2026086388号-1A");
   out.set("/zh-Hant/index.html", traditional);
   out.set("/robots.txt", `User-agent: *\nAllow: /\nSitemap: ${origin}/sitemap.xml\n`);
   const urls = ["/", "/en/", "/zh-Hant/"].map((path) => `<url><loc>${esc(origin + path)}</loc></url>`).join("");
